@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pagina de Noticias</title>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(120deg, #4facfe, #00f2fe);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    h1{
+        color: white;
+        margin-top: 20px;
+        font-size: 40px;
+    }
+
+    .contenedor{
+        width: 80%;
+        margin: auto;
+        margin-top: 20px;
+    }
+
+    button{
+        padding: 12px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 25px;
+        background: #ff9800;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover{
+        background: #e68900;
+        transform: scale(1.05);
+    }
+
+    .noticia{
+        display: none;
+        background: white;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+        animation: aparecer 0.5s ease;
+    }
+
+    img{
+        width: 100%;
+        max-width: 400px;
+        border-radius: 10px;
+    }
+
+    @keyframes aparecer{
+        from{opacity: 0; transform: translateY(20px);}
+        to{opacity: 1; transform: translateY(0);}
+    }
+</style>
+
+<script>
+function mostrar(id){
+    var seccion = document.getElementById(id);
+
+    if(seccion.style.display === "block"){
+        seccion.style.display = "none";
+    }else{
+        seccion.style.display = "block";
+    }
+}
+
+function saludo(){
+    var nombre = prompt("¿Cómo te llamas?");
+    if(nombre){
+        alert("Bienvenido a la página de noticias, " + nombre + " 😊");
+    }
+}
+</script>
+</head>
+
+<body onload="saludo()">
+
+<h1>📰 Página de Noticias</h1>
+
+<div class="contenedor">
+
+<button onclick="mostrar('n1')">Tecnología</button>
+<button onclick="mostrar('n2')">Ciencia</button>
+<button onclick="mostrar('n3')">Deportes</button>
+
+<!-- NOTICIA 1 -->
+<div id="n1" class="noticia">
+    <h2>Tecnología en 2026</h2>
+    <p><b>Fecha:</b> 17/02/2026</p>
+    <img src="https://dobetter.esade.edu/sites/default/files/post/2026-01/technology-trends-2026-m.webp">
+    <p>
+        La tecnología sigue avanzando rápidamente y está cambiando
+        la forma en que vivimos y trabajamos.
+    </p>
+</div>
+
+<!-- NOTICIA 2 -->
+<div id="n2" class="noticia">
+    <h2>Nuevo descubrimiento científico</h2>
+    <p><b>Fecha:</b> 16/02/2026</p>
+    <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/ff51/live/d2c1b1b0-b7ce-11ef-a0f2-fd81ae5962f4.jpg.webp">
+    <p>
+        Científicos realizaron un descubrimiento que podría ayudar
+        a mejorar tratamientos médicos en el futuro.
+    </p>
+</div>
+
+<!-- NOTICIA 3 -->
+<div id="n3" class="noticia">
+    <h2>Final deportiva emocionante</h2>
+    <p><b>Fecha:</b> 15/02/2026</p>
+    <img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/final-championship-flyer-template-design-7e635e2c4eb39452af461c2c26beee4e_screen.jpg?ts=1636990789">
+    <p>
+        La final del campeonato fue muy emocionante y tuvo un
+        resultado inesperado.
+    </p>
+</div>
+
+</div>
+
+</body>
+</html>
+
